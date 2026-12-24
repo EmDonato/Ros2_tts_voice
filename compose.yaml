@@ -12,6 +12,10 @@ services:
     network_mode: host
     devices:
       - /dev/snd:/dev/snd
+    volumes:
+      - /tmp/pulse:/pulse
     environment:
+      LD_PRELOAD: libros2_pulse.so
+      ROS_TOPIC_STATS_OUTPUT_FILE: /pulse/voice.log
       RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
       ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
